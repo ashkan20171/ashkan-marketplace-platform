@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const schema=fs.readFileSync(new URL('../server/schema.sql',import.meta.url),'utf8');
+const server=fs.readFileSync(new URL('../server/server.mjs',import.meta.url),'utf8');
+const jsx=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
+test('phase27 has embedding jobs and versioning',()=>{assert.match(schema,/ai_embedding_jobs/);assert.match(schema,/embedding_version/);assert.match(schema,/idx_ai_embeddings_version/)});
+test('phase27 has provider abstraction and batch embedding',()=>{assert.match(server,/AI_EMBEDDING_PROVIDER/);assert.match(server,/openai-compatible/);assert.match(server,/embedTexts/);assert.match(server,/AI_EMBEDDING_BATCH_SIZE/)});
+test('phase27 exposes async jobs and hybrid search',()=>{assert.match(server,/\/api\/admin\/ai\/embeddings\/jobs/);assert.match(server,/\/api\/admin\/ai\/embeddings\/status/);assert.match(server,/\/api\/ai\/hybrid-search/);assert.match(server,/vector_score/);assert.match(server,/text_score/)});
+test('phase27 supports personalized semantic retrieval',()=>{assert.match(server,/\/api\/ai\/personalized-search/);assert.match(server,/favorites-context/)});
+test('phase27 frontend exposes embedding operations',()=>{assert.match(jsx,/Real Embedding Pipeline/);assert.match(jsx,/Incremental Job/);assert.match(jsx,/Full Re-index/);assert.match(jsx,/embeddings\/status/)});

@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(new URL('..',import.meta.url).pathname);
+const server=fs.readFileSync(path.join(root,'server','server.mjs'),'utf8');
+const schema=fs.readFileSync(path.join(root,'server','schema.sql'),'utf8');
+const jsx=fs.readFileSync(path.join(root,'src','main.jsx'),'utf8');
+const css=fs.readFileSync(path.join(root,'src','styles.css'),'utf8');
+test('phase 28 copilot endpoints exist',()=>{assert.match(server,/\/api\/ai\/copilot/);assert.match(server,/\/api\/admin\/ai\/copilot\/overview/);assert.match(server,/\/api\/ai\/copilot\/task/);});
+test('phase 28 permissioned tools exist',()=>{for(const x of ['get_lead','recommend_properties','summarize_crm','analyze_deal','create_task','draft_message'])assert.match(server,new RegExp(x));assert.match(server,/requireAgentRole/);});
+test('phase 28 audit and run persistence exist',()=>{assert.match(schema,/CREATE TABLE IF NOT EXISTS ai_agent_runs/);assert.match(server,/ai_agent_runs/);assert.match(server,/copilot_run/);});
+test('phase 28 frontend copilot exists',()=>{assert.match(jsx,/function AICopilot/);assert.match(jsx,/\/admin\/copilot/);assert.match(jsx,/تأیید و ایجاد Task/);});
+test('phase 28 css exists',()=>{assert.match(css,/\.copilotPage/);assert.match(css,/\.toolChip/);});

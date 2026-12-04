@@ -1,0 +1,12 @@
+{
+  "name":"املاک اشکان",
+  "short_name":"Ashkan Estate",
+  "description":"پلتفرم جست‌وجو، مقایسه و مدیریت املاک اشکان",
+  "start_url":"/",
+  "display":"standalone",
+  "dir":"rtl",
+  "lang":"fa-IR",
+  "theme_color":"#12372a",
+  "background_color":"#ffffff",
+  "icons":[{"src":"/assets/images/favicon.png","sizes":"64x64","type":"image/png"}]
+}

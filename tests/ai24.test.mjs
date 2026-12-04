@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const schema=fs.readFileSync(new URL('../server/schema.sql',import.meta.url),'utf8');
+const server=fs.readFileSync(new URL('../server/server.mjs',import.meta.url),'utf8');
+const jsx=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
+const css=fs.readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
+test('phase 24 schema has AI valuation storage',()=>{assert.match(schema,/CREATE TABLE IF NOT EXISTS ai_property_valuations/);assert.match(schema,/confidence INTEGER/);});
+test('phase 24 exposes explainable AI APIs',()=>{assert.match(server,/\/api\/admin\/ai\/overview/);assert.match(server,/\/api\/ai\/property-valuation/);assert.match(server,/\/api\/ai\/assistant/);});
+test('phase 24 contains lead scoring, valuation, anomaly and churn logic',()=>{assert.match(server,/leadScore/);assert.match(server,/estimated_value/);assert.match(server,/deviation_percent/);assert.match(server,/churn_risk/);});
+test('phase 24 frontend has AI center and protected route',()=>{assert.match(jsx,/function AIIntelligence/);assert.match(jsx,/\/admin\/ai/);assert.match(jsx,/Lead Scoring/);assert.match(jsx,/AI Assistant/);});
+test('phase 24 styling is responsive',()=>{assert.match(css,/\.aiCenter/);assert.match(css,/\.aiHero/);assert.match(css,/@media\(max-width:650px\)/);});

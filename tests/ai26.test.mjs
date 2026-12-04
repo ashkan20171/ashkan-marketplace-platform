@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const schema=fs.readFileSync(new URL('../server/schema.sql',import.meta.url),'utf8');
+const server=fs.readFileSync(new URL('../server/server.mjs',import.meta.url),'utf8');
+const jsx=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
+test('phase26 schema uses pgvector embeddings',()=>{assert.match(schema,/CREATE EXTENSION IF NOT EXISTS vector/);assert.match(schema,/embedding vector\(64\)/);assert.match(schema,/USING hnsw/);assert.match(schema,/ai_embeddings/)});
+test('phase26 exposes RAG endpoints',()=>{assert.match(server,/\/api\/admin\/ai\/rag\/status/);assert.match(server,/\/api\/admin\/ai\/rag\/reindex/);assert.match(server,/\/api\/ai\/rag\/search/);assert.match(server,/\/api\/ai\/rag\/assistant/);assert.match(server,/embedding <=> \$1::vector/)});
+test('phase26 RAG is source-grounded and auditable',()=>{assert.match(server,/rag-assistant/);assert.match(server,/citations/);assert.match(server,/aiAudit/);assert.match(server,/never invent property facts/i)});
+test('phase26 frontend exposes reindex and RAG assistant',()=>{assert.match(jsx,/RAG Knowledge Base/);assert.match(jsx,/Re-index/);assert.match(jsx,/پرسش از RAG/);assert.match(jsx,/\/ai\/rag\/assistant/)});

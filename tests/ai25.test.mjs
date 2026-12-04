@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const schema=fs.readFileSync(new URL('../server/schema.sql',import.meta.url),'utf8');
+const server=fs.readFileSync(new URL('../server/server.mjs',import.meta.url),'utf8');
+const jsx=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
+const css=fs.readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
+test('phase 25 schema has model, prompt and audit registries',()=>{assert.match(schema,/CREATE TABLE IF NOT EXISTS ai_models/);assert.match(schema,/CREATE TABLE IF NOT EXISTS ai_prompts/);assert.match(schema,/CREATE TABLE IF NOT EXISTS ai_audit_logs/);});
+test('phase 25 has provider abstraction and semantic retrieval',()=>{assert.match(server,/callAIProvider/);assert.match(server,/AI_PROVIDER_URL/);assert.match(server,/aiHashVector/);assert.match(server,/cosine/);});
+test('phase 25 exposes platform, semantic search and evaluation APIs',()=>{assert.match(server,/\/api\/admin\/ai\/platform/);assert.match(server,/\/api\/ai\/search/);assert.match(server,/\/api\/admin\/ai\/audit/);assert.match(server,/\/api\/admin\/ai\/evaluate/);});
+test('phase 25 frontend has AI platform route and semantic search',()=>{assert.match(jsx,/function AIPlatform/);assert.match(jsx,/AI Platform/);assert.match(jsx,/Semantic Property Search/);});
+test('phase 25 styling is responsive',()=>{assert.match(css,/\.aiPlatform/);assert.match(css,/\.aiPlatformHero/);});

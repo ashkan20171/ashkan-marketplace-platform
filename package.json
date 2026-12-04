@@ -1,0 +1,48 @@
+{
+  "name": "ashkan-estate-react",
+  "private": true,
+  "version": "30.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "api": "node server/server.mjs",
+    "dev:full": "node server/server.mjs & vite",
+    "db:init": "node scripts/init-db.mjs",
+    "admin:create": "node scripts/create-admin.mjs",
+    "security:check": "node --check server/server.mjs && node --check scripts/create-admin.mjs && node --check scripts/init-db.mjs",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "node --test tests/quality.test.mjs tests/observability.test.mjs tests/security18.test.mjs tests/privacy19.test.mjs tests/billing20.test.mjs tests/payments21.test.mjs tests/finance22.test.mjs tests/bi23.test.mjs tests/ai24.test.mjs tests/ai25.test.mjs tests/ai26.test.mjs tests/ai27.test.mjs tests/ai28.test.mjs tests/ai29.test.mjs",
+    "test:integration": "node --test tests/integration.test.mjs",
+    "test:all": "npm run test:unit && npm run test:integration",
+    "test:coverage": "node --experimental-test-coverage --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:quality": "npm run security:check && npm run test:unit && npm run test:integration && npm run test:e2e && npm run test:performance",
+    "test:performance": "npm run build && node scripts/performance-check.mjs",
+    "test:billing": "node --test tests/billing20.test.mjs",
+    "test:payments": "node --test tests/payments21.test.mjs",
+    "test:finance": "node --test tests/finance22.test.mjs",
+    "test:bi": "node --test tests/bi23.test.mjs",
+    "test:ai": "node --test tests/ai24.test.mjs",
+    "test:ai-platform": "node --test tests/ai25.test.mjs",
+    "test:ai-rag": "node --test tests/ai26.test.mjs",
+    "test:ai-embeddings": "node --test tests/ai27.test.mjs",
+    "test:ai-copilot": "node --test tests/ai28.test.mjs",
+    "test:ai-workflows": "node --test tests/ai29.test.mjs tests/ai30.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.6",
+    "@vitejs/plugin-react": "^5.1.1",
+    "vite": "^7.2.2",
+    "pg": "^8.16.3",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.4.7",
+    "busboy": "^1.6.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

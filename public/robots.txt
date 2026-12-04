@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /agent
+Disallow: /crm
+Disallow: /analytics
+Disallow: /inbox
+Disallow: /add-property
+Disallow: /edit-property/
+Sitemap: /sitemap.xml

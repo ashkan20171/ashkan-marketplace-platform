@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const schema=fs.readFileSync(new URL('../server/schema.sql',import.meta.url),'utf8');
+const server=fs.readFileSync(new URL('../server/server.mjs',import.meta.url),'utf8');
+const jsx=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
+const css=fs.readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
+test('phase 23 schema has BI expenses and commissions',()=>{assert.match(schema,/CREATE TABLE IF NOT EXISTS bi_expenses/);assert.match(schema,/CREATE TABLE IF NOT EXISTS agent_commissions/);});
+test('phase 23 exposes BI overview and expense APIs',()=>{assert.match(server,/\/api\/admin\/bi\/overview/);assert.match(server,/\/api\/admin\/bi\/expenses/);assert.match(server,/\/api\/admin\/bi\/commissions/);});
+test('phase 23 calculates CAC, LTV and forecast',()=>{assert.match(server,/cac/);assert.match(server,/ltv/);assert.match(server,/next_3_months/);});
+test('phase 23 frontend includes BI center and route',()=>{assert.match(jsx,/function BusinessIntelligence/);assert.match(jsx,/\/admin\/bi/);assert.match(jsx,/Agent Revenue & Commission/);});
+test('phase 23 styling is responsive',()=>{assert.match(css,/\.biCenter/);assert.match(css,/\.biHero/);assert.match(css,/@media\(max-width:820px\)/);});

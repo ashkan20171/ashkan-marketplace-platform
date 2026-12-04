@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: ashkan-estate-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ashkan_estate
+      POSTGRES_USER: ashkan
+      POSTGRES_PASSWORD: ashkan_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ashkan_estate_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ashkan_estate_pgdata:
